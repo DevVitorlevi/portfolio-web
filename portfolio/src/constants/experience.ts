@@ -19,7 +19,7 @@ export const experiences: ExperienceItem[] = [
     bullets: [
       "Reduzi de horas para minutos o tempo operacional de peixarias, oficinas e lojas de roupas, ao trocar o controle em papel por sistemas web de estoque e vendas.",
       "Eliminei a troca manual de mensagens por WhatsApp em barbearias, com cerca de 30 agendamentos por semana, ao criar um sistema próprio de agendamento online.",
-      "Entreguei 5 projetos de ponta a ponta, todos ativos em produção, ao conduzir o levantamento de requisitos, estruturar as APIs com Clean Architecture e DDD, proteger com JWT, RBAC e validação em Zod, testar com Vitest, documentar em Swagger e fazer o deploy com Docker.",
+      "Entreguei 11 projetos de ponta a ponta, todos ativos em produção, ao conduzir o levantamento de requisitos, estruturar as APIs com Clean Architecture e DDD, proteger com JWT, RBAC e validação em Zod, testar com Vitest, documentar em Swagger e fazer o deploy com Docker.",
     ],
     stack: [
       "TypeScript",

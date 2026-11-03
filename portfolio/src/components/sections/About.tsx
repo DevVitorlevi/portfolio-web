@@ -148,13 +148,6 @@ export function About() {
                 </div>
               ))}
             </div>
-            <a
-              href="/curriculo.pdf"
-              download="curriculo-vitor.pdf"
-              className="flex items-center justify-center gap-2 rounded-2xl border border-[#292929] bg-[#111111] px-6 py-5 tracking-[0.1em] text-[#9A9A9A] no-underline transition-all duration-200 hover:border-[#5A5959] hover:bg-[#181818] hover:text-white"
-            >
-              <span>Download CV</span>
-            </a>
           </div>
         </div>
       </div>

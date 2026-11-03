@@ -1,11 +1,11 @@
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { useMobileMenu } from "@/hooks/useMobileMenu";
-import { FileUser, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "SOBRE", href: "#about" },
   { label: "SKILLS", href: "#skills" },
-  { label: "EXPERIENCIA", href: "#experience" },
+  { label: "EXPERIÊNCIA", href: "#experience" },
   { label: "PROJETOS", href: "#projects" },
   { label: "CONTATO", href: "#contact" },
 ];
@@ -48,7 +48,7 @@ export function Header() {
         />
 
         <div
-          className="mx-auto h-26 flex items-center justify-between xl:justify-center xl:gap-20 2xl:gap-40"
+          className="mx-auto h-26 flex items-center justify-between xl:justify-center gap-6"
           style={{ padding: "2rem" }}
         >
           <a
@@ -84,22 +84,6 @@ export function Header() {
               </a>
             ))}
           </nav>
-
-          <div className="hidden lg:flex items-center gap-3">
-            <a
-              href="/curriculo.pdf"
-              download="curriculo-vitor.pdf"
-              className="cursor-pointer border border-white/10 rounded-sm bg-[#121212] text-[#9a9a9a] py-2 p-4 transition-transform duration-200 hover:scale-105 flex items-center justify-center gap-2"
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                letterSpacing: "0.1em",
-              }}
-              aria-label="Baixar currículo"
-            >
-              <FileUser size={18} />{" "}
-              <span className="text-[13px]">CURRICULO</span>
-            </a>
-          </div>
 
           <button
             className="lg:hidden flex flex-col bg-[#0a0a0a8e] border-2 border-[#201e1e] rounded-md justify-center items-center w-10 h-10 gap-1.5 cursor-pointer"
@@ -188,25 +172,6 @@ export function Header() {
             </a>
           ))}
         </nav>
-
-        <div
-          className="flex flex-col gap-2 border-t border-[#201e1e]"
-          style={{ padding: "1rem" }}
-        >
-          <a
-            href="/curriculo.pdf"
-            download="curriculo-vitor.pdf"
-            className="cursor-pointer border border-white/10 rounded-sm bg-[#121212] text-[#9a9a9a] py-2 p-4 transition-transform duration-200 hover:scale-105 flex items-center justify-center gap-2"
-            style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              letterSpacing: "0.1em",
-            }}
-            aria-label="Baixar currículo"
-          >
-            <FileUser size={18} />{" "}
-            <span className="text-[13px]">CURRICULO</span>
-          </a>
-        </div>
       </div>
     </>
   );

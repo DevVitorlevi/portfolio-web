@@ -3,6 +3,29 @@ import { ExperienceItem } from "@/types";
 export const experiences: ExperienceItem[] = [
   {
     id: 1,
+    type: "work",
+    title: "Desenvolvedor Full Stack",
+    institution: "Include Jr",
+    period: "Set 2026 – Presente",
+    bullets: [
+      "Entreguei em equipe a API do MascotDex, catálogo de mascotes de empresas juniores, com autenticação, eventos, federações e ranking para o app mobile, ao cuidar da arquitetura e desenvolver a API REST em Node.js, TypeScript, Fastify, Prisma e PostgreSQL",
+      "Garanti a confiabilidade da API, com mais de 40 testes automatizados com Vitest, autenticação JWT e limite de requisições no login, ao escrever os testes junto de cada tarefa.",
+      "Reduzi o risco de falhas em produção, com ambientes de stage e produção separados e monitoramento, ao configurar o deploy no Railway e Neon e o ambiente local em Docker.",
+    ],
+    stack: [
+      "TypeScript",
+      "Node.js",
+      "Fastify",
+      "Prisma",
+      "PostgreSQL",
+      "Next.js",
+      "Tailwind",
+      "Docker",
+      "Swagger",
+    ],
+  },
+  {
+    id: 2,
     type: "education",
     title: "Bacharelado em Engenharia de Software",
     institution: "Universidade Federal do Ceará",
@@ -11,11 +34,11 @@ export const experiences: ExperienceItem[] = [
     stack: [],
   },
   {
-    id: 2,
+    id: 3,
     type: "work",
     title: "Desenvolvedor Full Stack — Freelancer",
     institution: "Autônomo",
-    period: "Set 2024 – Presente",
+    period: "Set 2024 – Ago 2026",
     bullets: [
       "Reduzi de horas para minutos o tempo operacional de peixarias, oficinas e lojas de roupas, ao trocar o controle em papel por sistemas web de estoque e vendas.",
       "Eliminei a troca manual de mensagens por WhatsApp em barbearias, com cerca de 30 agendamentos por semana, ao criar um sistema próprio de agendamento online.",
@@ -34,7 +57,7 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     type: "work",
     title: "Estagiário de Desenvolvimento Full Stack",
     institution: "Golden Cloud Technology",
@@ -57,7 +80,7 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     type: "education",
     title: "Técnico em Desenvolvimento de Sistemas",
     institution: "EEEP Jaime da Cunha Rebouças",

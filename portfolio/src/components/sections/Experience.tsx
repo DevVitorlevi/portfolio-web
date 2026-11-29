@@ -1,152 +1,66 @@
-import type { ReactNode, RefObject } from "react";
-import { Briefcase, GraduationCap } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { experiences } from "@/constants/experience";
 import type { ExperienceItem } from "@/types";
-function Timeline({
-  children,
-  lineClassName,
-  className,
-}: {
-  children: ReactNode;
-  lineClassName: string;
-  className: string;
-}) {
-  const { ref, isVisible } = useIntersectionObserver({ threshold: 0.05 });
+
+const typeLabels: Record<ExperienceItem["type"], string> = {
+  work: "Trabalho",
+  education: "Formação",
+};
+
+function ExperienceRow({ item }: { item: ExperienceItem }) {
+  const isCurrent = item.period.includes("Presente");
 
   return (
-    <div ref={ref as RefObject<HTMLDivElement>} className={className}>
-      <div
-        aria-hidden="true"
-        className={`absolute top-0 bottom-0 w-px origin-top bg-line-strong ${lineClassName}`}
-        style={{
-          transform: `scaleY(${isVisible ? 1 : 0})`,
-          transition: "transform 1800ms var(--ease-in-out)",
-        }}
-      />
-      {children}
-    </div>
-  );
-}
-
-function ItemCard({ item }: { item: ExperienceItem }) {
-  return (
-    <div className="card card-interactive flex flex-col gap-3 px-5 py-6">
-      <span className="text-small text-muted">{item.period}</span>
-
-      <h3 className="text-body font-semibold leading-snug text-fg">
-        {item.title}
-      </h3>
-
-      <p className="text-small text-soft">{item.institution}</p>
-
-      {item.bullets.length > 0 && (
-        <ul className="mt-1 flex flex-col gap-2.5">
-          {item.bullets.map((bullet, i) => (
-            <li
-              key={i}
-              className="flex items-start gap-3 text-small leading-relaxed text-muted"
-            >
-              <span
-                className="mt-[0.6em] size-1 shrink-0 rounded-full bg-line-strong"
-                aria-hidden="true"
-              />
-              <span>{bullet}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {item.stack.length > 0 && (
-        <div className="mt-1 flex flex-wrap gap-1.5">
-          {item.stack.map((tech) => (
+    <div className="group grid gap-6 border-t border-line py-10 lg:grid-cols-12 lg:gap-x-16">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 font-mono text-micro uppercase tracking-widest lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-4 lg:flex-col lg:justify-start lg:gap-3 lg:self-start">
+        <p className="flex items-center gap-2 text-muted transition-colors duration-300 group-hover:text-fg">
+          {isCurrent && (
             <span
-              key={tech}
-              className="rounded-md border border-line bg-raised px-2 py-1 text-[11px] leading-none text-muted transition-[border-color,color] duration-200 hover:border-muted hover:text-fg"
-            >
-              {tech}
-            </span>
-          ))}
+              aria-hidden="true"
+              className="size-1.5 shrink-0 rounded-full bg-accent"
+            />
+          )}
+          {item.period}
+        </p>
+        <p className="text-muted">{typeLabels[item.type]}</p>
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-8">
+        <div className="flex flex-col gap-1">
+          <h3 className="text-heading font-semibold text-fg">{item.title}</h3>
+          <p className="text-body text-soft">{item.institution}</p>
         </div>
-      )}
-    </div>
-  );
-}
 
-function TimelineNode({
-  type,
-  size,
-}: {
-  type: ExperienceItem["type"];
-  size: "md" | "sm";
-}) {
-  const Icon = type === "work" ? Briefcase : GraduationCap;
-  return (
-    <div
-      className={`relative z-10 grid shrink-0 place-items-center rounded-full border border-line-strong bg-bg text-muted ${
-        size === "md" ? "size-9" : "size-8"
-      }`}
-    >
-      <Icon size={size === "md" ? 14 : 12} />
-    </div>
-  );
-}
-
-function TimelineItem({
-  item,
-  index,
-  isLast,
-}: {
-  item: ExperienceItem;
-  index: number;
-  isLast: boolean;
-}) {
-  const isLeft = index % 2 === 0;
-
-  return (
-    <div
-      className={`grid grid-cols-[1fr_2.25rem_1fr] items-start gap-x-8 ${
-        isLast ? "" : "mb-12"
-      }`}
-    >
-      <div>
-        {isLeft && (
-          <Reveal direction="left" distance={40} duration={800}>
-            <ItemCard item={item} />
-          </Reveal>
+        {item.bullets.length > 0 && (
+          <ul className="flex max-w-2xl flex-col gap-4">
+            {item.bullets.map((bullet) => (
+              <li key={bullet} className="flex gap-4 text-body text-muted">
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-line-strong"
+                />
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
 
-      <div className="pt-4">
-        <Reveal direction="none" delay={150} duration={700}>
-          <TimelineNode type={item.type} size="md" />
-        </Reveal>
-      </div>
-
-      <div>
-        {!isLeft && (
-          <Reveal direction="right" distance={40} duration={800}>
-            <ItemCard item={item} />
-          </Reveal>
+        {item.stack.length > 0 && (
+          <ul
+            aria-label={`Tecnologias: ${item.title}`}
+            className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-micro text-soft"
+          >
+            {item.stack.map((tech) => (
+              <li
+                key={tech}
+                className="not-last:after:ml-3 not-last:after:text-line-strong not-last:after:content-['/']"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
-    </div>
-  );
-}
-
-function MobileTimelineItem({ item }: { item: ExperienceItem }) {
-  return (
-    <div className="mb-6 flex items-start gap-4 last:mb-0">
-      <Reveal direction="none" duration={700}>
-        <TimelineNode type={item.type} size="sm" />
-      </Reveal>
-
-      <div className="min-w-0 flex-1">
-        <Reveal direction="right" distance={20} duration={700}>
-          <ItemCard item={item} />
-        </Reveal>
       </div>
     </div>
   );
@@ -157,34 +71,23 @@ export function Experience() {
     <section id="experience" className="section-pad bg-bg">
       <div className="wrap-section flex flex-col gap-16 lg:gap-20">
         <SectionHeading
+          index="03"
+          label="Experiência"
+          align="start"
           light="Minha"
           strong="Jornada"
           description="Experiências profissionais e acadêmicas que moldaram minha trajetória."
         />
 
-        <Timeline
-          className="relative hidden md:block"
-          lineClassName="left-1/2 -translate-x-1/2"
-        >
-          {experiences.map((item, index) => (
-            <TimelineItem
-              key={item.id}
-              item={item}
-              index={index}
-              isLast={index === experiences.length - 1}
-            />
-          ))}
-        </Timeline>
-
-        {/* mobile */}
-        <Timeline
-          className="relative flex flex-col md:hidden"
-          lineClassName="left-4"
-        >
+        <ol className="border-b border-line">
           {experiences.map((item) => (
-            <MobileTimelineItem key={item.id} item={item} />
+            <li key={item.id}>
+              <Reveal>
+                <ExperienceRow item={item} />
+              </Reveal>
+            </li>
           ))}
-        </Timeline>
+        </ol>
       </div>
     </section>
   );

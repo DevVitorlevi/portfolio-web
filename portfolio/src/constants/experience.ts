@@ -8,9 +8,9 @@ export const experiences: ExperienceItem[] = [
     institution: "Include Jr",
     period: "Set 2026 – Presente",
     bullets: [
-      "Entreguei em equipe a API do MascotDex, catálogo de mascotes de empresas juniores, com autenticação, eventos, federações e ranking para o app mobile, ao cuidar da arquitetura e desenvolver a API REST em Node.js, TypeScript, Fastify, Prisma e PostgreSQL",
-      "Garanti a confiabilidade da API, com mais de 40 testes automatizados com Vitest, autenticação JWT e limite de requisições no login, ao escrever os testes junto de cada tarefa.",
-      "Reduzi o risco de falhas em produção, com ambientes de stage e produção separados e monitoramento, ao configurar o deploy no Railway e Neon e o ambiente local em Docker.",
+      "Entreguei em equipe a API REST de um catálogo de mascotes de empresas juniores, com autenticação JWT e mais de 40 testes automatizados com Vitest, ao contribuir na arquitetura e na implementação em Node.js, Fastify, Prisma e PostgreSQL. ",
+      "Deixei a base do frontend em React pronta para a equipe construir as telas, ao configurar ambiente, rotas, provedores, instância Axios, variáveis de ambiente e componentes base. ",
+      "Contribuo para a organização e padronização dos projetos, documentação técnica e preparação de pull requests.",
     ],
     stack: [
       "TypeScript",
@@ -18,7 +18,7 @@ export const experiences: ExperienceItem[] = [
       "Fastify",
       "Prisma",
       "PostgreSQL",
-      "Next.js",
+      "React.js",
       "Tailwind",
       "Docker",
       "Swagger",

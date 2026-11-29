@@ -13,32 +13,42 @@ const navLinks = [
 
 const sectionIds = navLinks.map((l) => l.href.slice(1));
 
-export function Header() {
-  const progress = useScrollProgress();
-  const { isOpen, close, toggle } = useMobileMenu();
-  const active = useActiveSection(sectionIds);
+const pad = (n: number) => String(n + 1).padStart(2, "0");
 
-  const scrolled = progress > 0.5;
+// "instant" é necessário: "auto" herdaria o scroll-behavior: smooth do CSS
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "instant"
+    : "smooth";
+
+export function Header() {
+  const { ref: headerRef, scrolled } = useScrollProgress<HTMLElement>();
+  const { isOpen, close, toggle, menuRef, triggerRef } = useMobileMenu();
+  const active = useActiveSection(sectionIds);
 
   const goTo = (href: string) => {
     close();
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    requestAnimationFrame(() => {
+      document
+        .querySelector(href)
+        ?.scrollIntoView({ behavior: scrollBehavior() });
+    });
   };
 
   const goTop = () => {
     close();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   };
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-50 h-(--header-h) border-b transition-colors duration-300 ${
           scrolled
             ? "border-line bg-bg/80 backdrop-blur-md"
             : "border-transparent bg-transparent"
         }`}
-        style={{ height: "var(--header-h)" }}
       >
         <div className="wrap flex h-full items-center justify-between">
           <a
@@ -47,7 +57,7 @@ export function Header() {
               e.preventDefault();
               goTop();
             }}
-            className="font-mono text-xl text-fg transition-opacity duration-200 hover:opacity-70"
+            className="font-mono text-lg text-fg transition-opacity duration-200 hover:opacity-70"
             aria-label="Vitor Levi — voltar ao início"
           >
             {"<Vitor/>"}
@@ -55,7 +65,7 @@ export function Header() {
 
           <nav className="hidden lg:block" aria-label="Navegação principal">
             <ul className="flex items-center gap-9">
-              {navLinks.map((link) => {
+              {navLinks.map((link, index) => {
                 const isActive = active === link.href.slice(1);
                 return (
                   <li key={link.href}>
@@ -66,13 +76,12 @@ export function Header() {
                         goTo(link.href);
                       }}
                       aria-current={isActive ? "true" : undefined}
-                      className={`link text-xl ${
-                        isActive ? "text-fg" : "text-muted"
-                      }`}
-                      style={
-                        isActive ? { backgroundSize: "100% 1px" } : undefined
-                      }
+                      data-active={isActive ? "" : undefined}
+                      className="nav-link"
                     >
+                      <span className="nav-index" aria-hidden="true">
+                        {pad(index)}
+                      </span>
                       {link.label}
                     </a>
                   </li>
@@ -82,20 +91,20 @@ export function Header() {
           </nav>
 
           <button
+            ref={triggerRef}
             type="button"
             onClick={toggle}
             className="btn btn-ghost size-11 min-h-0! px-0! lg:hidden"
-            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label="Abrir menu"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
+            <Menu size={20} />
           </button>
         </div>
 
         <div
-          className="absolute -bottom-px left-0 h-px w-full origin-left bg-fg/70"
-          style={{ transform: `scaleX(${progress / 100})` }}
+          className="absolute -bottom-px left-0 h-px w-full origin-left bg-accent will-change-transform [transform:scaleX(var(--progress,0))]"
           aria-hidden="true"
         />
       </header>
@@ -109,18 +118,17 @@ export function Header() {
       />
 
       <div
+        ref={menuRef}
         id="mobile-menu"
-        className="fixed right-0 top-0 z-60 flex h-full w-[min(20rem,85%)] flex-col border-l border-line bg-surface transition-transform duration-300 lg:hidden"
-        style={{
-          transform: isOpen ? "translateX(0)" : "translateX(100%)",
-          transitionTimingFunction: "var(--ease-out)",
-        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={`fixed right-0 top-0 z-60 flex h-full w-[min(20rem,85%)] flex-col border-l border-line bg-surface transition-transform duration-300 ease-(--ease-out) lg:hidden ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
         inert={!isOpen}
       >
-        <div
-          className="flex items-center justify-end border-b border-line px-5"
-          style={{ height: "var(--header-h)" }}
-        >
+        <div className="flex h-(--header-h) items-center justify-end border-b border-line px-5">
           <button
             type="button"
             onClick={close}
@@ -144,13 +152,21 @@ export function Header() {
                       goTo(link.href);
                     }}
                     aria-current={isActive ? "true" : undefined}
-                    className={`mobile-nav-item${isOpen ? " animate" : ""} block rounded-lg px-4 py-3.5 text-heading transition-colors duration-200 hover:bg-raised ${
+                    className={`mobile-nav-item${isOpen ? " animate" : ""} flex items-baseline gap-4 rounded-lg px-4 py-3.5 text-heading font-light transition-colors duration-200 hover:bg-raised ${
                       isActive ? "text-fg" : "text-muted hover:text-fg"
                     }`}
                     style={{
                       animationDelay: isOpen ? `${index * 50 + 80}ms` : "0ms",
                     }}
                   >
+                    <span
+                      className={`font-mono text-micro ${
+                        isActive ? "text-accent" : "text-muted"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {pad(index)}
+                    </span>
                     {link.label}
                   </a>
                 </li>

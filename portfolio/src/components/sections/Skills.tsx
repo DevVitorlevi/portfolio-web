@@ -1,11 +1,12 @@
-import React from "react";
+import type { ReactNode } from "react";
 import { Code2, Settings2, Wrench, BookOpen } from "lucide-react";
 import GlareHover from "@/components/ui/GlareHover";
-import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
 import { skills } from "@/constants/skills";
-import { SkillCategory } from "@/types";
+import type { SkillCategory } from "@/types";
 
-const categoryIcons: Record<string, React.ReactNode> = {
+const categoryIcons: Record<string, ReactNode> = {
   frontend: <Code2 size={18} />,
   backend: <Settings2 size={18} />,
   tools: <Wrench size={18} />,
@@ -16,169 +17,108 @@ const categoryLabels: Record<string, string> = {
   frontend: "Frontend",
   backend: "Backend",
   tools: "Ferramentas",
-  methodologies: "Metodologias",
+  methodologies: "Práticas e arquitetura",
 };
 
 function CategoryCard({
   category,
-  isVisible,
   blockIndex,
 }: {
   category: SkillCategory;
-  isVisible: boolean;
   blockIndex: number;
 }) {
   const label = categoryLabels[category.category] ?? category.label;
   const icon = categoryIcons[category.category];
   const isMethodologies = category.category === "methodologies";
 
+  const base = blockIndex * 120 + 200;
+
   return (
-    <div
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(32px)",
-        transition: `opacity 0.6s ease ${blockIndex * 120}ms, transform 0.6s ease ${blockIndex * 120}ms`,
-      }}
-    >
+    <Reveal delay={blockIndex * 120} className="h-full">
       <GlareHover
         width="100%"
         height="100%"
-        borderRadius="14px"
-        borderColor="#1A1A1A"
+        background="var(--color-surface)"
+        borderRadius="1rem"
+        borderColor="var(--color-line)"
         glareColor="#ffffff"
         glareOpacity={0.05}
         glareSize={350}
         transitionDuration={700}
+        className="cursor-default! transition-[translate] duration-300 hover:-translate-y-0.5"
       >
-        <div
-          className="flex flex-col gap-4 w-full h-full"
-          style={{ padding: "1.5rem" }}
-        >
-          <div className="flex items-center justify-between border-b border-b-[#2c2b2b] pb-4">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-9 h-9 bg-[#141414] border border-[#1F1F1F] rounded-lg text-[#565656]">
-                {icon}
-              </div>
-              <h3
-                style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  letterSpacing: "-0.01em",
-                }}
-                className="text-[#ccc] text-md font-semibold"
-              >
-                {label}
-              </h3>
+        <div className="flex h-full w-full flex-col gap-5 p-6">
+          <div className="flex items-center gap-3 border-b border-line pb-4">
+            <div className="flex size-9 items-center justify-center rounded-lg border border-line bg-raised text-muted">
+              {icon}
             </div>
-            <span
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                letterSpacing: "0.1em",
-              }}
-              className="text-[#1F1F1F] text-[11px]"
-            >
-              {String(blockIndex + 1).padStart(2, "0")}
-            </span>
+            <h3 className="text-body font-semibold text-fg">{label}</h3>
           </div>
 
           {!isMethodologies && (
             <div className="flex flex-wrap gap-3">
-              {category.techs.map((tech) => (
-                <div
+              {category.techs.map((tech, i) => (
+                <Reveal
                   key={tech.name}
-                  className="bg-[#2c2c2c48] flex flex-col items-center justify-center border border-[#2c2b2b] rounded-xl p-2 gap-2 transition-transform duration-200 hover:scale-110 cursor-default"
-                  style={{ width: "72px", height: "72px", flexShrink: 0 }}
+                  delay={base + i * 45}
+                  distance={14}
+                  duration={650}
                 >
-                  <img
-                    src={tech.icon}
-                    alt={tech.name}
-                    width={38}
-                    height={38}
-                    className="object-contain"
-                  />
-                  <span
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      letterSpacing: "0.05em",
-                    }}
-                    className="text-white text-[9px] text-center"
-                  >
-                    {tech.name}
-                  </span>
-                </div>
+                  <div className="flex size-20 cursor-default flex-col items-center justify-center gap-2 rounded-xl border border-line-strong bg-raised/70 p-2 transition-[transform,border-color] duration-200 hover:scale-110 hover:border-muted">
+                    <img
+                      src={tech.icon}
+                      alt=""
+                      width={36}
+                      height={36}
+                      loading="lazy"
+                      className="object-contain"
+                    />
+                    <span className="text-center text-[11px] font-medium leading-none text-soft">
+                      {tech.name}
+                    </span>
+                  </div>
+                </Reveal>
               ))}
             </div>
           )}
 
           {isMethodologies && category.methodologies && (
             <div className="flex flex-wrap gap-2">
-              {category.methodologies.map((method) => (
-                <span
+              {category.methodologies.map((method, i) => (
+                <Reveal
                   key={method}
-                  className="border border-[#2c2b2b] rounded-lg transition-all duration-200 hover:border-[#4a4a4a] hover:text-[#cccccc] cursor-default"
-                  style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    color: "#565656",
-                    fontSize: "12px",
-                    letterSpacing: "0.05em",
-                    padding: "6px 14px",
-                    backgroundColor: "#2c2c2c48",
-                  }}
+                  delay={base + i * 60}
+                  distance={14}
+                  duration={650}
                 >
-                  {method}
-                </span>
+                  <span className="inline-block cursor-default rounded-lg border border-line-strong bg-raised/70 px-3.5 py-1.5 text-small text-muted transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-muted hover:text-fg">
+                    {method}
+                  </span>
+                </Reveal>
               ))}
             </div>
           )}
         </div>
       </GlareHover>
-    </div>
+    </Reveal>
   );
 }
 
 export function Skills() {
-  const { ref: sectionRef, isVisible } = useIntersectionObserver({
-    threshold: 0.08,
-  });
-
   return (
-    <section
-      id="skills"
-      ref={sectionRef as React.RefObject<HTMLElement>}
-      className="min-h-screen flex flex-col justify-center py-32 bg-black"
-    >
-      <div className="max-w-6xl mx-auto px-6 w-full flex flex-col gap-20">
-        <div
-          className="flex flex-col items-center gap-4 text-center"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? "translateY(0)" : "translateY(32px)",
-            transition: "opacity 0.7s ease, transform 0.7s ease",
-          }}
-        >
-          <h2
-            className="leading-none tracking-tight max-sm:text-5xl text-8xl font-light text-[#b6b4b4]"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            Minha <span className="text-white font-extrabold">Stack</span>
-          </h2>
-          <p
-            style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              lineHeight: 1.7,
-            }}
-            className="text-[#565656] max-w-lg text-md max-sm:text-[0.8rem]"
-          >
-            Ferramentas e tecnologias que uso no dia a dia para construir
-            aplicações completas e escaláveis.
-          </p>
-        </div>
+    <section id="skills" className="section-pad bg-bg">
+      <div className="wrap-section flex flex-col gap-16 lg:gap-20">
+        <SectionHeading
+          light="Minha"
+          strong="Stack"
+          description="Ferramentas e tecnologias que uso no dia a dia para construir aplicações completas e escaláveis."
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {skills.map((category, index) => (
             <CategoryCard
               key={category.category}
               category={category}
-              isVisible={isVisible}
               blockIndex={index}
             />
           ))}

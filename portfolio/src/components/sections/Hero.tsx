@@ -74,14 +74,14 @@ export function Hero() {
       </div>
 
       <div className="wrap pointer-events-none relative z-30 py-16">
-        <div className="pointer-events-auto">
+        <div className="pointer-events-auto max-lg:portrait:text-center">
           <h1 id="hero-title" className="enter text-display" style={stagger(0)}>
             <span className="font-extralight text-dim">Vitor</span>{" "}
             <span className="font-extrabold text-fg">Levi</span>
           </h1>
 
           <p
-            className="enter mt-8 max-w-xl text-lead text-soft"
+            className="enter mt-8 max-w-xl text-lead text-soft max-lg:portrait:mx-auto"
             style={stagger(1)}
           >
             Dois anos criando aplicações escaláveis, de organizações
@@ -90,7 +90,7 @@ export function Hero() {
           </p>
 
           <div
-            className="enter mt-10 flex flex-wrap items-center gap-3"
+            className="enter mt-10 flex flex-wrap items-center gap-3 max-lg:portrait:justify-center"
             style={stagger(2)}
           >
             <a href="#projects" className="btn btn-primary">

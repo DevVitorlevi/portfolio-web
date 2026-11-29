@@ -43,14 +43,12 @@ export function SectionHeading({
 
       <div
         className={
-          isStart
-            ? "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
-            : "flex flex-col items-center gap-6"
+          isStart ? "flex flex-col gap-6" : "flex flex-col items-center gap-6"
         }
       >
         <Reveal>
           <h2
-            className="font-light text-dim"
+            className="text-center font-light text-dim"
             style={{
               fontSize: "clamp(3rem, 1.5rem + 5.5vw, 6rem)",
               lineHeight: 1,

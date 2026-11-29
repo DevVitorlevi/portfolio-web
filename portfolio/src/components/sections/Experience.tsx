@@ -208,7 +208,7 @@ export function Experience() {
           }}
         >
           <h2
-            className="leading-none tracking-tight max-sm:text-5xl text-8xl font-light text-[#b6b4b4]"
+            className="leading-none tracking-tight max-sm:text-5xl text-8xl font-light text-dim"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             Minha <span className="text-white font-extrabold">Jornada</span>

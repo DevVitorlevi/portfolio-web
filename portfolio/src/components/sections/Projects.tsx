@@ -88,7 +88,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           />
         </div>
 
-        <div className="flex flex-col gap-3 p-5 flex-1 text-md text-[#f2f2f2] font-semibold">
+        <div className="flex flex-col gap-3 p-5 flex-1 text-md text-fg font-semibold">
           <h3
             style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -197,7 +197,7 @@ export function Projects() {
           }}
         >
           <h2
-            className="leading-none tracking-tight max-sm:text-5xl text-8xl font-light text-[#b6b4b4]"
+            className="leading-none tracking-tight max-sm:text-5xl text-8xl font-light text-dim"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             Meus <span className="text-white font-extrabold">Projetos</span>

@@ -61,7 +61,6 @@ export const skills: SkillCategory[] = [
         icon: "https://skills.syvixor.com/api/icons?i=mongodb",
       },
       { name: "Prisma", icon: "https://skills.syvixor.com/api/icons?i=prisma" },
-      { name: "JWT", icon: "https://skills.syvixor.com/api/icons?i=jwt" },
       { name: "Vitest", icon: "https://skills.syvixor.com/api/icons?i=vitest" },
       { name: "Docker", icon: "https://skills.syvixor.com/api/icons?i=docker" },
       {
@@ -102,7 +101,7 @@ export const skills: SkillCategory[] = [
   },
   {
     category: "methodologies",
-    label: "Metodologias",
+    label: "Práticas e arquitetura",
     techs: [],
     methodologies: [
       "Clean Code",

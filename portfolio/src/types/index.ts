@@ -2,6 +2,7 @@ export interface Skill {
   name: string;
   icon: string;
 }
+
 export interface Icons {
   icon: string;
 }

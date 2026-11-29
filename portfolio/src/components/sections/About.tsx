@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { Highlight } from "@/components/ui/Highlight";
 
 const infoItems = [
   { label: "Cargo", value: "Desenvolvedor Full Stack" },
@@ -19,32 +20,33 @@ const stack = [
 export function About() {
   return (
     <section id="about" className="section-pad bg-bg">
-      <div className="wrap-section flex flex-col gap-16 lg:gap-20">
+      <div className="wrap-section flex flex-col gap-16 lg:gap-24">
         <SectionHeading
+          index="01"
+          label="Sobre"
+          align="start"
           light="Quem sou"
           strong="Eu?"
-          description="Um Desenvolvedor Full Stack que transforma requisitos complexos em aplicações escaláveis, seguras e de alto impacto."
         />
 
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-x-16">
-          <div className="flex flex-col gap-6">
-            <Reveal direction="left" delay={0}>
-              <p className="text-lead text-soft">
-                Sou{" "}
-                <strong className="font-semibold text-fg">Vitor Levi</strong>,
-                desenvolvedor Full Stack. Estou no primeiro semestre de
-                Engenharia de Software na Universidade Federal do Ceará.
+        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-x-16">
+          <div className="flex flex-col gap-6 lg:col-span-7">
+            <Reveal delay={0}>
+              <p className="text-body text-muted">
+                Sou <Highlight delay={300}>Vitor Levi</Highlight>, desenvolvedor
+                Full Stack. Estou no primeiro semestre de Engenharia de Software
+                na Universidade Federal do Ceará.
               </p>
             </Reveal>
 
-            <Reveal direction="left" delay={120}>
+            <Reveal delay={100}>
               <p className="text-body text-muted">
                 Já atuei em projetos para organizações internacionais e
                 aplicações governamentais, sempre focado em soluções que geram
                 impacto real e mensurável. Construo aplicações completas com{" "}
                 {stack.map((tech, i) => (
                   <span key={tech}>
-                    <strong className="font-medium text-soft">{tech}</strong>
+                    <Highlight delay={400 + i * 120}>{tech}</Highlight>
                     {i < stack.length - 2
                       ? ", "
                       : i === stack.length - 2
@@ -55,31 +57,25 @@ export function About() {
               </p>
             </Reveal>
 
-            <Reveal direction="left" delay={240}>
+            <Reveal delay={200}>
               <p className="text-body text-muted">
                 Arquitetura limpa e código bem estruturado não são opcionais
                 para mim, são o padrão. Priorizo performance, segurança e
                 experiência do usuário em cada decisão técnica.
               </p>
             </Reveal>
-
-            <Reveal direction="left" delay={360}>
-              <p className="mt-4 text-heading text-fg">
-                Sempre aprendendo, sempre construindo.
-              </p>
-            </Reveal>
           </div>
 
-          <Reveal direction="right" delay={200}>
-            <dl className="card overflow-hidden">
-              {infoItems.map((item, index) => (
+          <Reveal delay={150} className="lg:col-span-5">
+            <dl className="border-t border-line">
+              {infoItems.map((item) => (
                 <div
                   key={item.label}
-                  className={`flex flex-col gap-1 px-6 py-5 transition-colors duration-300 hover:bg-raised sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${
-                    index < infoItems.length - 1 ? "border-b border-line" : ""
-                  }`}
+                  className="group flex flex-col gap-1 border-b border-line py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                 >
-                  <dt className="text-small text-muted">{item.label}</dt>
+                  <dt className="font-mono text-micro uppercase tracking-widest text-muted transition-colors duration-300 group-hover:text-accent">
+                    {item.label}
+                  </dt>
                   <dd className="text-body font-medium text-fg sm:text-right">
                     {item.value}
                   </dd>
@@ -88,6 +84,20 @@ export function About() {
             </dl>
           </Reveal>
         </div>
+
+        <Reveal className="border-t border-line pt-10">
+          <p
+            className="font-extralight text-dim"
+            style={{
+              fontSize: "clamp(1.5rem, 0.5rem + 3.2vw, 3rem)",
+              lineHeight: 1.1,
+              letterSpacing: "-0.035em",
+            }}
+          >
+            Sempre aprendendo,{" "}
+            <span className="font-extrabold text-fg">sempre construindo.</span>
+          </p>
+        </Reveal>
       </div>
     </section>
   );

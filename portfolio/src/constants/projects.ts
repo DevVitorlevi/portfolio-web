@@ -1,6 +1,6 @@
 import { Project } from "@/types";
 import Peixe from "@/assets/peixe.png";
-import Icapui from "@/assets/icapui.png";
+import Doc from "@/assets/doc-analyzer.png";
 import Pet from "@/assets/pet.png";
 
 export const projects: Project[] = [
@@ -33,6 +33,9 @@ export const projects: Project[] = [
       },
       {
         icon: "https://skills.syvixor.com/api/icons?i=postgresql",
+      },
+      {
+        icon: "https://skills.syvixor.com/api/icons?i=vitest",
       },
       { icon: "https://skills.syvixor.com/api/icons?i=swagger" },
     ],
@@ -71,17 +74,23 @@ export const projects: Project[] = [
     image: Peixe,
   },
   {
-    id: 4,
-    title: "Icapuí: Quando o Mar Avança",
+    id: 3,
+    title: "Doc Analyzer",
     description:
-      "Site educacional sobre a erosão costeira em Icapuí (CE), abordando a dinâmica do litoral (dunas, falésias, terraços marinhos e delta de maré), a linha do tempo da erosão e as medidas de contenção adotadas pelo município.",
+      "Plataforma para análise inteligente de documentos, permitindo login com Google, envio e gerenciamento de arquivos (PDF, DOCX e TXT), extração de conteúdo e análises personalizadas com IA, com armazenamento seguro e processamento em segundo plano.",
     stack: [
-      { icon: "https://skills.syvixor.com/api/icons?i=html" },
-      { icon: "https://skills.syvixor.com/api/icons?i=css3" },
-      { icon: "https://skills.syvixor.com/api/icons?i=js" },
+      { icon: "https://skills.syvixor.com/api/icons?i=react" },
+      { icon: "https://skills.syvixor.com/api/icons?i=ts" },
+      { icon: "https://skills.syvixor.com/api/icons?i=tailwind" },
+      { icon: "https://skills.syvixor.com/api/icons?i=node" },
+      { icon: "https://skills.syvixor.com/api/icons?i=fastify" },
+      { icon: "https://skills.syvixor.com/api/icons?i=prisma" },
+      { icon: "https://skills.syvixor.com/api/icons?i=postgresql" },
+      { icon: "https://skills.syvixor.com/api/icons?i=docker" },
+      { icon: "https://skills.syvixor.com/api/icons?i=vitest" },
     ],
-    demoUrl: "https://icapui-e-a-erosao-costeira.vercel.app",
-    githubUrl: "https://github.com/DevVitorlevi/icapui-e-a-erosao-costeira",
-    image: Icapui,
+    demoUrl: "https://doc-analyzer-delta.vercel.app",
+    githubUrl: "https://github.com/DevVitorlevi/doc-analyzer",
+    image: Doc,
   },
 ];

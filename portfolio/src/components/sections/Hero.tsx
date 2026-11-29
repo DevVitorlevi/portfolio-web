@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import Ferrofluid from "@/components/ui/Ferrofluid";
 import Lanyard from "@/components/ui/Lanyard";
 import Me from "@/assets/card-front.png";
+
+const stagger = (i: number): CSSProperties => ({ "--i": i }) as CSSProperties;
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -12,9 +14,7 @@ export function Hero() {
     if (!section) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setFerrofluidPaused(!entry.isIntersecting);
-      },
+      ([entry]) => setFerrofluidPaused(!entry.isIntersecting),
       { threshold: 0.1 },
     );
 
@@ -22,18 +22,14 @@ export function Hero() {
     return () => observer.disconnect();
   }, []);
 
-  const handleScroll = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section
       id="hero"
       ref={sectionRef}
-      className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ backgroundColor: "#000000" }}
+      className="relative flex min-h-svh items-center overflow-hidden bg-bg"
+      style={{ paddingTop: "var(--header-h)" }}
     >
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0" aria-hidden="true">
         <Ferrofluid
           colors={["#440399", "#5f07a7", "#3e0580", "#7009b4", "#6b07bd"]}
           speed={0.3}
@@ -50,7 +46,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="absolute z-40 hidden lg:block lg:right-[-2%] lg:top-[-11%] lg:w-[50%] lg:h-[80%] pointer-events-auto">
+      <div className="pointer-events-auto absolute z-40 hidden lg:right-[-2%] lg:top-[-11%] lg:block lg:h-[80%] lg:w-[50%]">
         <Lanyard
           frontImage={Me}
           imageFit="cover"
@@ -62,79 +58,43 @@ export function Hero() {
         />
       </div>
 
-      <div className="relative z-30 w-full">
-        <div className="flex justify-between max-lg:justify-center max-sm:p-0 lg:p-15 xl:p-40 items-center">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <p
-                style={{
-                  fontFamily: "'Plus Jakarta Sans', monospace",
-                  color: "#838181",
-                  letterSpacing: "0.2em",
-                }}
-                className="text-xs max-lg:text-center max-lg:text-xl"
-              >
-                OLÁ, EU SOU
-              </p>
+      <div className="wrap pointer-events-none relative z-30 py-16">
+        <div className="pointer-events-auto mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
+          <h1
+            className="enter font-medium text-fg"
+            style={{
+              ...stagger(0),
+              fontSize: "clamp(3.25rem, 7.5vw, 8rem)",
+              lineHeight: 0.95,
+              letterSpacing: "-0.045em",
+            }}
+          >
+            Vitor Levi
+          </h1>
 
-              <h1
-                className="leading-none text-9xl max-sm:text-6xl max-xl:text-8xl max-lg:text-center tracking-tight"
-                style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  color: "#FFFFFF",
-                  fontWeight: 400,
-                }}
-              >
-                Vitor Levi
-              </h1>
-            </div>
+          <p className="enter mt-6 text-heading text-soft" style={stagger(1)}>
+            Desenvolvedor Full Stack
+          </p>
 
-            <p
-              className="max-sm:w-[90%] w-145 xl:text-xl leading-relaxed max-sm:text-xs max-lg:text-lg max-lg:text-center max-sm:m-auto"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                color: "#545454",
-              }}
-            >
-              Desenvolvedor Full Stack com 2 anos de experiência criando
-              aplicações escaláveis. Já atuei em projetos para organizações
-              internacionais e aplicações governamentais, sempre focado em
-              entregar soluções que geram impacto real e mensurável.
-            </p>
+          <p
+            className="enter mx-auto mt-4 max-w-136 text-lead text-muted lg:mx-0"
+            style={stagger(2)}
+          >
+            Dois anos criando aplicações escaláveis, de organizações
+            internacionais a sistemas governamentais, com foco em entregar
+            resultado que dá para medir.
+          </p>
 
-            <div className="flex items-center gap-3 max-lg:justify-center flex-wrap">
-              <button
-                onClick={() => handleScroll("#projects")}
-                className="cursor-pointer transition-all duration-200 hover:scale-105 hover:brightness-110"
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: "#000000",
-                  backgroundColor: "#FFFFFF",
-                  fontSize: "12px",
-                  letterSpacing: "0.12em",
-                  padding: "10px 22px",
-                  borderRadius: "4px",
-                  fontWeight: 600,
-                }}
-              >
-                VER PROJETOS
-              </button>
-              <button
-                onClick={() => handleScroll("#contact")}
-                className="cursor-pointer border border-white/10 transition-all duration-200 hover:border-white/30 hover:scale-105"
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: "#9A9A9A",
-                  backgroundColor: "#121212",
-                  fontSize: "12px",
-                  letterSpacing: "0.12em",
-                  padding: "10px 22px",
-                  borderRadius: "4px",
-                }}
-              >
-                ENTRAR EM CONTATO
-              </button>
-            </div>
+          <div
+            className="enter mt-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+            style={stagger(3)}
+          >
+            <a href="#projects" className="btn btn-primary">
+              Ver projetos
+            </a>
+            <a href="#contact" className="btn btn-ghost">
+              Entrar em contato
+            </a>
           </div>
         </div>
       </div>

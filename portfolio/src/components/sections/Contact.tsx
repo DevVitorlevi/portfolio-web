@@ -1,285 +1,190 @@
-import { useRef, useState, useEffect } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowUpRight } from "lucide-react";
+import { FormField } from "@/components/ui/FormField";
+import { FormMessage } from "@/components/ui/FormMessage";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { contactItems } from "@/constants/contact";
+import { sendEmail } from "@/lib/emailjs";
 import {
   contactSchema,
-  ContactFormData,
+  type ContactFormData,
 } from "@/lib/validations/contactSchema";
-import { sendEmail } from "@/lib/emailjs";
 
-const contactItems = [
-  {
-    label: "EMAIL",
-    value: "levivitor8@gmail.com",
-    href: "mailto:levivitor8@gmail.com",
-    icon: "https://skills.syvixor.com/api/icons?i=gmail",
-  },
-  {
-    label: "LINKEDIN",
-    value: "linkedin.com/in/vitor-levi",
-    href: "https://www.linkedin.com/in/vitor-levi/",
-    icon: "https://skills.syvixor.com/api/icons?i=linkedin",
-  },
-  {
-    label: "GITHUB",
-    value: "github.com/DevVitorlevi",
-    href: "https://github.com/DevVitorlevi",
-    icon: "https://skills.syvixor.com/api/icons?i=github",
-  },
-];
+type Status = "idle" | "success" | "error";
+
+const statusMessages: Record<Status, string | undefined> = {
+  idle: undefined,
+  success: "Mensagem enviada com sucesso!",
+  error: "Erro ao enviar. Tente novamente.",
+};
 
 export function Contact() {
-  const titleRef = useRef<HTMLDivElement>(null);
-  const [titleVisible, setTitleVisible] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    const el = titleRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTitleVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+  const [status, setStatus] = useState<Status>("idle");
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
 
   const onSubmit = async (data: ContactFormData) => {
-    setSending(true);
-    setError(false);
+    setStatus("idle");
     try {
       await sendEmail(data);
-      setSent(true);
+      setStatus("success");
       reset();
     } catch {
-      setError(true);
-    } finally {
-      setSending(false);
+      setStatus("error");
     }
   };
 
   return (
-    <section
-      id="contact"
-      className="min-h-screen flex flex-col justify-center py-32 bg-black"
-    >
-      <div className="max-w-6xl mx-auto px-6 w-full flex flex-col gap-20">
-        <div
-          ref={titleRef}
-          className="flex flex-col items-center gap-4 text-center transition-all duration-700"
-          style={{
-            opacity: titleVisible ? 1 : 0,
-            transform: titleVisible ? "translateY(0)" : "translateY(32px)",
-          }}
-        >
-          <h2
-            className="leading-none tracking-tight text-7xl max-sm:text-4xl font-light text-[#b6b4b4]"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            Vamos{" "}
-            <span className="text-white font-extrabold">Trabalhar Juntos</span>
-          </h2>
-          <p
-            className="text-[#565656] max-w-lg text-md max-sm:text-sm leading-relaxed"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            Minha caixa de entrada está sempre aberta.
-          </p>
-        </div>
+    <section id="contact" className="section-pad bg-bg">
+      <div className="wrap-section flex flex-col gap-16 lg:gap-24">
+        <SectionHeading
+          index="05"
+          label="Contato"
+          align="start"
+          light="Vamos"
+          strong="Trabalhar Juntos"
+        />
 
-        <div
-          className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start transition-all duration-700 delay-200"
-          style={{
-            opacity: titleVisible ? 1 : 0,
-            transform: titleVisible ? "translateY(0)" : "translateY(24px)",
-          }}
-        >
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-3">
-              {contactItems.map(({ label, value, href, icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={label !== "EMAIL" ? "_blank" : undefined}
-                  rel={label !== "EMAIL" ? "noopener noreferrer" : undefined}
-                  className="flex items-center justify-between px-5 py-4 bg-[#0C0C0C] border border-[#141414] rounded-xl hover:border-[#1F1F1F] transition-all duration-200 no-underline"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center justify-center w-8 h-8 bg-[#141414] border border-[#1A1A1A] rounded-md shrink-0">
-                      <img
-                        src={icon}
-                        alt={label}
-                        width={18}
-                        height={18}
-                        className="object-contain"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-0.5">
-                      <span
-                        className="text-[#2e2e2e] text-[9px] tracking-[0.15em]"
-                        style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                      >
-                        {label}
+        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-x-16">
+          <Reveal className="lg:col-span-5">
+            <ul className="border-t border-line">
+              {contactItems.map((item) => (
+                <li key={item.label} className="border-b border-line">
+                  <a
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    className="group flex items-center gap-4 py-5"
+                  >
+                    <img
+                      src={item.icon}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="size-5 shrink-0 object-contain"
+                    />
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className="font-mono text-micro uppercase tracking-widest text-muted transition-colors duration-300 group-hover:text-accent">
+                        {item.label}
                       </span>
-                      <span
-                        className="text-[#9C9C9C] text-sm"
-                        style={{
-                          fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        }}
-                      >
-                        {value}
+                      <span className="break-words text-body text-fg">
+                        {item.value}
                       </span>
-                    </div>
-                  </div>
-                  <span className="text-[#2e2e2e] text-xs">↗</span>
-                </a>
+                    </span>
+                    {item.external && (
+                      <span className="sr-only">(abre em nova aba)</span>
+                    )}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-muted transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                    />
+                  </a>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </Reveal>
 
-          <div className="bg-[#0C0C0C] border border-[#141414] rounded-2xl p-8">
-            <span
-              className="block text-[#3C3C3C] text-[12px] tracking-[0.2em] pb-4 mb-6 border-b border-[#141414]"
-              style={{ fontFamily: "'JetBrains Mono', monospace" }}
-            >
-              ENVIE UMA MENSAGEM
-            </span>
-
+          <Reveal delay={120} className="lg:col-span-7">
             <form
+              noValidate
+              aria-label="Envie uma mensagem"
               onSubmit={handleSubmit(onSubmit)}
-              className="flex flex-col gap-4"
+              onChange={() => setStatus("idle")}
+              className="flex flex-col gap-8"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    className="text-[#3C3C3C] text-[10px] tracking-[0.15em]"
-                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                  >
-                    NOME COMPLETO *
-                  </label>
-                  <input
-                    {...register("name")}
-                    placeholder="Vitor Levi"
-                    className={`w-full px-4 py-3 bg-[#161616] rounded-lg text-[#C4C4C4] text-sm outline-none transition-colors duration-200 placeholder:text-[#2e2e2e] ${errors.name ? "border border-red-500" : "border border-[#1F1F1F] focus:border-[#2e2e2e]"}`}
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  />
-                  {errors.name && (
-                    <span
-                      className="text-red-500 text-[11px]"
-                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                    >
-                      {errors.name.message}
-                    </span>
+              <div className="grid items-start gap-8 sm:grid-cols-2">
+                <FormField
+                  id="contact-name"
+                  label="Nome completo"
+                  required
+                  error={errors.name?.message}
+                >
+                  {(control) => (
+                    <input
+                      {...control}
+                      {...register("name")}
+                      aria-required="true"
+                      autoComplete="name"
+                      placeholder="Seu nome"
+                    />
                   )}
-                </div>
+                </FormField>
 
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    className="text-[#3C3C3C] text-[10px] tracking-[0.15em]"
-                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                  >
-                    EMAIL *
-                  </label>
-                  <input
-                    {...register("email")}
-                    type="email"
-                    placeholder="you@exemplo.com"
-                    className={`w-full px-4 py-3 bg-[#161616] rounded-lg text-[#C4C4C4] text-sm outline-none transition-colors duration-200 placeholder:text-[#2e2e2e] ${errors.email ? "border border-red-500" : "border border-[#1F1F1F] focus:border-[#2e2e2e]"}`}
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  />
-                  {errors.email && (
-                    <span
-                      className="text-red-500 text-[11px]"
-                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                    >
-                      {errors.email.message}
-                    </span>
+                <FormField
+                  id="contact-email"
+                  label="Email"
+                  required
+                  error={errors.email?.message}
+                >
+                  {(control) => (
+                    <input
+                      {...control}
+                      {...register("email")}
+                      type="email"
+                      aria-required="true"
+                      autoComplete="email"
+                      placeholder="voce@exemplo.com"
+                    />
                   )}
-                </div>
+                </FormField>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label
-                  className="text-[#3C3C3C] text-[10px] tracking-[0.15em]"
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  ASSUNTO
-                </label>
-                <input
-                  {...register("subject")}
-                  placeholder="Colaboração em projeto..."
-                  className="w-full px-4 py-3 bg-[#161616] border border-[#1F1F1F] focus:border-[#2e2e2e] rounded-lg text-[#C4C4C4] text-sm outline-none transition-colors duration-200 placeholder:text-[#2e2e2e]"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  className="text-[#3C3C3C] text-[10px] tracking-[0.15em]"
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  MENSAGEM *
-                </label>
-                <textarea
-                  {...register("message")}
-                  placeholder="Me conte sobre seu projeto..."
-                  rows={5}
-                  className={`w-full px-4 py-3 bg-[#161616] rounded-lg text-[#C4C4C4] text-sm outline-none transition-colors duration-200 placeholder:text-[#2e2e2e] resize-none ${errors.message ? "border border-red-500" : "border border-[#1F1F1F] focus:border-[#2e2e2e]"}`}
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                />
-                {errors.message && (
-                  <span
-                    className="text-red-500 text-[11px]"
-                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                  >
-                    {errors.message.message}
-                  </span>
-                )}
-              </div>
-
-              {sent && (
-                <p
-                  className="text-green-400 text-[13px]"
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  Mensagem enviada com sucesso!
-                </p>
-              )}
-              {error && (
-                <p
-                  className="text-red-500 text-[13px]"
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  Erro ao enviar. Tente novamente.
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={sending}
-                className="flex items-center justify-center gap-2 w-full py-3.5 bg-white text-black text-sm font-medium tracking-widest rounded-lg transition-all duration-200 hover:brightness-90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border-none"
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              <FormField
+                id="contact-subject"
+                label="Assunto"
+                error={errors.subject?.message}
               >
-                <span>{sending ? "Enviando..." : "Enviar Mensagem"}</span>
-              </button>
+                {(control) => (
+                  <input
+                    {...control}
+                    {...register("subject")}
+                    placeholder="Colaboração em projeto..."
+                  />
+                )}
+              </FormField>
+
+              <FormField
+                id="contact-message"
+                label="Mensagem"
+                required
+                error={errors.message?.message}
+              >
+                {(control) => (
+                  <textarea
+                    {...control}
+                    {...register("message")}
+                    aria-required="true"
+                    rows={5}
+                    placeholder="Me conte sobre seu projeto..."
+                    className={`${control.className} resize-y`}
+                  />
+                )}
+              </FormField>
+
+              <div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn btn-primary w-full disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                >
+                  {isSubmitting ? "Enviando..." : "Enviar Mensagem"}
+                </button>
+                <FormMessage
+                  message={statusMessages[status]}
+                  tone={status === "success" ? "success" : "error"}
+                />
+              </div>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

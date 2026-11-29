@@ -76,7 +76,6 @@ export function Experience() {
           align="start"
           light="Minha"
           strong="Jornada"
-          description="Experiências profissionais e acadêmicas que moldaram minha trajetória."
         />
 
         <ol className="border-b border-line">

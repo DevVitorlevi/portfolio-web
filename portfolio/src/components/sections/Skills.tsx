@@ -87,7 +87,6 @@ export function Skills() {
           align="start"
           light="Minha"
           strong="Stack"
-          description="Ferramentas e tecnologias que uso no dia a dia para construir aplicações completas e escaláveis."
         />
 
         <div className="border-b border-line">

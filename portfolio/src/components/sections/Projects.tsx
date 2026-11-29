@@ -117,7 +117,6 @@ export function Projects() {
           align="start"
           light="Meus"
           strong="Projetos"
-          description="Aplicações reais que desenvolvi do levantamento de requisitos ao deploy."
         />
 
         <ul className="border-b border-line">

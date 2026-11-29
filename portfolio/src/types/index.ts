@@ -33,3 +33,11 @@ export interface ExperienceItem {
   bullets: string[];
   stack: string[];
 }
+
+export interface ContactItem {
+  label: string;
+  value: string;
+  href: string;
+  icon: string;
+  external: boolean;
+}

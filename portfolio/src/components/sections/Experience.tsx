@@ -1,76 +1,58 @@
-import { useRef, useState, useEffect } from "react";
+import type { ReactNode, RefObject } from "react";
 import { Briefcase, GraduationCap } from "lucide-react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { experiences } from "@/constants/experience";
-import { ExperienceItem } from "@/types";
+import type { ExperienceItem } from "@/types";
+function Timeline({
+  children,
+  lineClassName,
+  className,
+}: {
+  children: ReactNode;
+  lineClassName: string;
+  className: string;
+}) {
+  const { ref, isVisible } = useIntersectionObserver({ threshold: 0.05 });
 
-function useItemVisible() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return { ref, isVisible };
+  return (
+    <div ref={ref as RefObject<HTMLDivElement>} className={className}>
+      <div
+        aria-hidden="true"
+        className={`absolute top-0 bottom-0 w-px origin-top bg-line-strong ${lineClassName}`}
+        style={{
+          transform: `scaleY(${isVisible ? 1 : 0})`,
+          transition: "transform 1800ms var(--ease-in-out)",
+        }}
+      />
+      {children}
+    </div>
+  );
 }
 
 function ItemCard({ item }: { item: ExperienceItem }) {
   return (
-    <div className="flex flex-col gap-3 bg-[#0f0f0f70] border border-[#1A1A1A] rounded-2xl transition-all px-5 py-6 hover:border-[#1F1F1F] hover:bg-[#1616168e]">
-      <span
-        style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          letterSpacing: "0.15em",
-        }}
-        className="text-[#4e4e4e] text-xs"
-      >
-        {item.period}
-      </span>
+    <div className="card card-interactive flex flex-col gap-3 px-5 py-6">
+      <span className="text-small text-muted">{item.period}</span>
 
-      <h3
-        className="text-[#B9B9B9] text-md font-semibold"
-        style={{
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-          lineHeight: 1.3,
-        }}
-      >
+      <h3 className="text-body font-semibold leading-snug text-fg">
         {item.title}
       </h3>
 
-      <p
-        className="text-[#4e4e4e] text-[0.75rem]"
-        style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          letterSpacing: "0.08em",
-        }}
-      >
-        {item.institution}
-      </p>
+      <p className="text-small text-soft">{item.institution}</p>
 
       {item.bullets.length > 0 && (
-        <ul className="flex flex-col gap-1.5 mt-1">
+        <ul className="mt-1 flex flex-col gap-2.5">
           {item.bullets.map((bullet, i) => (
             <li
               key={i}
-              className="flex items-start gap-2 text-[#918f8f] text-[.8rem]"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                lineHeight: 1.6,
-              }}
+              className="flex items-start gap-3 text-small leading-relaxed text-muted"
             >
-              <span className="text-[#2e2e2e] mt-1.5 shrink-0">•</span>
+              <span
+                className="mt-[0.6em] size-1 shrink-0 rounded-full bg-line-strong"
+                aria-hidden="true"
+              />
               <span>{bullet}</span>
             </li>
           ))}
@@ -78,15 +60,11 @@ function ItemCard({ item }: { item: ExperienceItem }) {
       )}
 
       {item.stack.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mt-1">
+        <div className="mt-1 flex flex-wrap gap-1.5">
           {item.stack.map((tech) => (
             <span
               key={tech}
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                letterSpacing: "0.08em",
-              }}
-              className="text-[#616060] text-[.6rem] px-1 py-1.2 bg-[#141414] border border-[#1A1A1A] rounded-[.3rem] transition-all hover:border-[#494848]"
+              className="rounded-md border border-line bg-raised px-2 py-1 text-[11px] leading-none text-muted transition-[border-color,color] duration-200 hover:border-muted hover:text-fg"
             >
               {tech}
             </span>
@@ -97,154 +75,116 @@ function ItemCard({ item }: { item: ExperienceItem }) {
   );
 }
 
+function TimelineNode({
+  type,
+  size,
+}: {
+  type: ExperienceItem["type"];
+  size: "md" | "sm";
+}) {
+  const Icon = type === "work" ? Briefcase : GraduationCap;
+  return (
+    <div
+      className={`relative z-10 grid shrink-0 place-items-center rounded-full border border-line-strong bg-bg text-muted ${
+        size === "md" ? "size-9" : "size-8"
+      }`}
+    >
+      <Icon size={size === "md" ? 14 : 12} />
+    </div>
+  );
+}
+
 function TimelineItem({
   item,
   index,
+  isLast,
 }: {
   item: ExperienceItem;
   index: number;
+  isLast: boolean;
 }) {
-  const { ref, isVisible } = useItemVisible();
   const isLeft = index % 2 === 0;
-  const isWork = item.type === "work";
 
   return (
-    <div ref={ref} className="relative flex items-start mb-12">
-      <div
-        className="w-[calc(50%-18px)] pr-8"
-        style={{
-          opacity: isLeft ? (isVisible ? 1 : 0) : 0,
-          transform:
-            isLeft && !isVisible ? "translateX(-40px)" : "translateX(0)",
-          transition: "opacity 0.6s ease, transform 0.6s ease",
-          visibility: isLeft ? "visible" : "hidden",
-          pointerEvents: isLeft ? "auto" : "none",
-        }}
-      >
-        {isLeft && <ItemCard item={item} />}
+    <div
+      className={`grid grid-cols-[1fr_2.25rem_1fr] items-start gap-x-8 ${
+        isLast ? "" : "mb-12"
+      }`}
+    >
+      <div>
+        {isLeft && (
+          <Reveal direction="left" distance={40} duration={800}>
+            <ItemCard item={item} />
+          </Reveal>
+        )}
       </div>
 
-      <div
-        className="absolute flex items-center justify-center rounded-full z-10 w-9 h-9 bg-[#0c0c0c] border border-[#1f1f1f] text-[#565656] left-[50%] top-4"
-        style={{ transform: "translateX(-50%)" }}
-      >
-        {isWork ? <Briefcase size={14} /> : <GraduationCap size={14} />}
+      <div className="pt-4">
+        <Reveal direction="none" delay={150} duration={700}>
+          <TimelineNode type={item.type} size="md" />
+        </Reveal>
       </div>
 
-      <div
-        className="w-[calc(50%-18px)] pl-8 ml-auto"
-        style={{
-          opacity: !isLeft ? (isVisible ? 1 : 0) : 0,
-          transform:
-            !isLeft && !isVisible ? "translateX(40px)" : "translateX(0)",
-          transition: "opacity 0.6s ease, transform 0.6s ease",
-          visibility: !isLeft ? "visible" : "hidden",
-          pointerEvents: !isLeft ? "auto" : "none",
-        }}
-      >
-        {!isLeft && <ItemCard item={item} />}
+      <div>
+        {!isLeft && (
+          <Reveal direction="right" distance={40} duration={800}>
+            <ItemCard item={item} />
+          </Reveal>
+        )}
       </div>
     </div>
   );
 }
 
-function MobileTimelineItem({ item }: { item: ExperienceItem; index: number }) {
-  const { ref, isVisible } = useItemVisible();
-  const isWork = item.type === "work";
-
+function MobileTimelineItem({ item }: { item: ExperienceItem }) {
   return (
-    <div ref={ref} className="relative flex items-start gap-4 mb-6">
-      <div className="flex items-center justify-center rounded-full z-10 w-8 h-8 bg-[#0c0c0c] border border-[#1f1f1f] text-[#565656] shrink-0">
-        {isWork ? <Briefcase size={12} /> : <GraduationCap size={12} />}
-      </div>
+    <div className="mb-6 flex items-start gap-4 last:mb-0">
+      <Reveal direction="none" duration={700}>
+        <TimelineNode type={item.type} size="sm" />
+      </Reveal>
 
-      <div
-        className="flex-1 pb-2"
-        style={{
-          opacity: isVisible ? 1 : 0,
-          transform: isVisible ? "translateX(0)" : "translateX(20px)",
-          transition: "opacity 0.5s ease, transform 0.5s ease",
-        }}
-      >
-        <ItemCard item={item} />
+      <div className="min-w-0 flex-1">
+        <Reveal direction="right" distance={20} duration={700}>
+          <ItemCard item={item} />
+        </Reveal>
       </div>
     </div>
   );
 }
 
 export function Experience() {
-  const titleRef = useRef<HTMLDivElement>(null);
-  const [titleVisible, setTitleVisible] = useState(false);
-
-  useEffect(() => {
-    const el = titleRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTitleVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      id="experience"
-      className="min-h-screen flex flex-col justify-center py-32 bg-black"
-    >
-      <div className="max-w-6xl mx-auto px-6 w-full flex flex-col gap-20">
-        <div
-          ref={titleRef}
-          className="flex flex-col items-center gap-4 text-center"
-          style={{
-            opacity: titleVisible ? 1 : 0,
-            transform: titleVisible ? "translateY(0)" : "translateY(32px)",
-            transition: "opacity 0.7s ease, transform 0.7s ease",
-          }}
+    <section id="experience" className="section-pad bg-bg">
+      <div className="wrap-section flex flex-col gap-16 lg:gap-20">
+        <SectionHeading
+          light="Minha"
+          strong="Jornada"
+          description="Experiências profissionais e acadêmicas que moldaram minha trajetória."
+        />
+
+        <Timeline
+          className="relative hidden md:block"
+          lineClassName="left-1/2 -translate-x-1/2"
         >
-          <h2
-            className="leading-none tracking-tight max-sm:text-5xl text-8xl font-light text-dim"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            Minha <span className="text-white font-extrabold">Jornada</span>
-          </h2>
-          <p
-            style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              lineHeight: 1.7,
-            }}
-            className="text-[#565656] max-w-lg text-md max-sm:text-[0.8rem]"
-          >
-            Experiências profissionais e acadêmicas que moldaram minha
-            trajetória.
-          </p>
-        </div>
-
-        <div className="hidden md:block relative">
-          <div
-            className="absolute top-0 bottom-0 w-px bg-[#141414] left-[50%]"
-            style={{ transform: "translateX(-50%)" }}
-            aria-hidden="true"
-          />
           {experiences.map((item, index) => (
-            <TimelineItem key={item.id} item={item} index={index} />
+            <TimelineItem
+              key={item.id}
+              item={item}
+              index={index}
+              isLast={index === experiences.length - 1}
+            />
           ))}
-        </div>
+        </Timeline>
 
-        <div className="flex flex-col md:hidden relative">
-          <div
-            className="absolute top-0 bottom-0 w-px bg-[#141414] left-4"
-            aria-hidden="true"
-          />
-          {experiences.map((item, index) => (
-            <MobileTimelineItem key={item.id} item={item} index={index} />
+        {/* mobile */}
+        <Timeline
+          className="relative flex flex-col md:hidden"
+          lineClassName="left-4"
+        >
+          {experiences.map((item) => (
+            <MobileTimelineItem key={item.id} item={item} />
           ))}
-        </div>
+        </Timeline>
       </div>
     </section>
   );

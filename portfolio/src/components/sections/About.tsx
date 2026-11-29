@@ -1,154 +1,92 @@
-import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
 
 const infoItems = [
-  { label: "CARGO", value: "Desenvolvedor Full Stack" },
-  { label: "CURSO", value: "Engenharia de Software" },
-  { label: "FACULDADE", value: "Universidade Federal do Ceará" },
+  { label: "Cargo", value: "Desenvolvedor Full Stack" },
+  { label: "Curso", value: "Engenharia de Software" },
+  { label: "Faculdade", value: "Universidade Federal do Ceará" },
+];
+
+const stack = [
+  "TypeScript",
+  "Node.js",
+  "React",
+  "Next.js",
+  "PostgreSQL",
+  "Docker",
 ];
 
 export function About() {
-  const { ref: sectionRef, isVisible } = useIntersectionObserver({
-    threshold: 0.1,
-  });
-
   return (
-    <section
-      id="about"
-      ref={sectionRef as React.RefObject<HTMLElement>}
-      className="min-h-screen flex flex-col justify-center py-32 mt-20 max-sm:mt-0 bg-black"
-    >
-      <div className="max-w-6xl mx-auto px-6 w-full flex flex-col gap-20 max-lg:px-10">
-        <div
-          className="flex flex-col items-center gap-6 text-center"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? "translateY(0)" : "translateY(32px)",
-            transition: "opacity 0.7s ease, transform 0.7s ease",
-          }}
-        >
-          <h2
-            className="leading-none tracking-tight max-sm:text-5xl text-8xl font-light text-[#b6b4b4]"
-            style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-            }}
-          >
-            Quem sou <span className="text-white font-extrabold ">Eu?</span>
-          </h2>
-          <p
-            className="max-w-lg text-[#565656] text-md max-sm:text-[0.8rem] leading-1.5"
-            style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              lineHeight: 1.5,
-            }}
-          >
-            Um Desenvolvedor Full Stack que transforma requisitos complexos em
-            aplicações escaláveis, seguras e de alto impacto.
-          </p>
-        </div>
+    <section id="about" className="section-pad bg-bg">
+      <div className="wrap-section flex flex-col gap-16 lg:gap-20">
+        <SectionHeading
+          light="Quem sou"
+          strong="Eu?"
+          description="Um Desenvolvedor Full Stack que transforma requisitos complexos em aplicações escaláveis, seguras e de alto impacto."
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <div
-            className="flex flex-col gap-6"
-            style={{
-              opacity: isVisible ? 1 : 0,
-              transform: isVisible ? "translateX(0)" : "translateX(-32px)",
-              transition: "opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s",
-            }}
-          >
-            <p
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                lineHeight: 1.85,
-              }}
-              className="text-[#615e5e] text-md"
-            >
-              Sou <strong className="text-white font-bold">Vitor Levi</strong>{" "}
-              Desenvolvedor Full Stack. Atualmente no primeiro semestre de
-              Engenharia de Software na Universidade Federal do Ceará.
-            </p>
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-x-16">
+          <div className="flex flex-col gap-6">
+            <Reveal direction="left" delay={0}>
+              <p className="text-lead text-soft">
+                Sou{" "}
+                <strong className="font-semibold text-fg">Vitor Levi</strong>,
+                desenvolvedor Full Stack. Estou no primeiro semestre de
+                Engenharia de Software na Universidade Federal do Ceará.
+              </p>
+            </Reveal>
 
-            <p
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                lineHeight: 1.85,
-              }}
-              className="text-[#615e5e] text-md"
-            >
-              Já atuei em projetos para organizações internacionais e aplicações
-              governamentais, sempre focado em entregar soluções que geram
-              impacto real e mensurável. Me especializo em construir aplicações
-              completas com{" "}
-              <strong className="text-[#CCCCCC] font-bold">TypeScript</strong>,{" "}
-              <strong className="text-[#CCCCCC] font-bold">Node.js</strong>,{" "}
-              <strong className="text-[#CCCCCC] font-bold">React</strong>,{" "}
-              <strong className="text-[#CCCCCC] font-bold">Next.js</strong> ,{" "}
-              <strong className="text-[#CCCCCC] font-bold">PostgreSQL</strong> e{" "}
-              <strong className="text-[#CCCCCC] font-bold">Docker</strong>.
-            </p>
+            <Reveal direction="left" delay={120}>
+              <p className="text-body text-muted">
+                Já atuei em projetos para organizações internacionais e
+                aplicações governamentais, sempre focado em soluções que geram
+                impacto real e mensurável. Construo aplicações completas com{" "}
+                {stack.map((tech, i) => (
+                  <span key={tech}>
+                    <strong className="font-medium text-soft">{tech}</strong>
+                    {i < stack.length - 2
+                      ? ", "
+                      : i === stack.length - 2
+                        ? " e "
+                        : "."}
+                  </span>
+                ))}
+              </p>
+            </Reveal>
 
-            <p
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                lineHeight: 1.85,
-              }}
-              className="text-[#615e5e] text-md"
-            >
-              Arquitetura limpa e código bem estruturado não são opcionais pra
-              mim, são o padrão. Transformo requisitos complexos em produtos
-              funcionais, priorizando performance, segurança e experiência do
-              usuário em cada decisão técnica.
-            </p>
+            <Reveal direction="left" delay={240}>
+              <p className="text-body text-muted">
+                Arquitetura limpa e código bem estruturado não são opcionais
+                para mim, são o padrão. Priorizo performance, segurança e
+                experiência do usuário em cada decisão técnica.
+              </p>
+            </Reveal>
 
-            <p
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-              }}
-              className="text-md italic text-[#313030]"
-            >
-              Sempre aprendendo, sempre construindo.
-            </p>
+            <Reveal direction="left" delay={360}>
+              <p className="mt-4 text-heading text-fg">
+                Sempre aprendendo, sempre construindo.
+              </p>
+            </Reveal>
           </div>
 
-          <div
-            style={{
-              opacity: isVisible ? 1 : 0,
-              transform: isVisible ? "translateX(0)" : "translateX(32px)",
-              transition: "opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s",
-            }}
-          >
-            <div className="flex flex-col overflow-hidden bg-[#0f0f0f70] border border-[#1A1A1A] rounded-2xl mb-6">
+          <Reveal direction="right" delay={200}>
+            <dl className="card overflow-hidden">
               {infoItems.map((item, index) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between px-7 py-5 gap-2 transition-all hover:bg-[#2b2a2a70]"
-                  style={{
-                    borderBottom:
-                      index < infoItems.length - 1
-                        ? "1px solid #141414"
-                        : "none",
-                  }}
+                  className={`flex flex-col gap-1 px-6 py-5 transition-colors duration-300 hover:bg-raised sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${
+                    index < infoItems.length - 1 ? "border-b border-line" : ""
+                  }`}
                 >
-                  <span
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      letterSpacing: "0.15em",
-                    }}
-                    className="text-[#3C3C3C] text-xs max-sm:text-[0.6rem]"
-                  >
-                    {item.label}
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    }}
-                    className="text-[#ccc] text-md max-sm:text-[0.8rem] font-medium"
-                  >
+                  <dt className="text-small text-muted">{item.label}</dt>
+                  <dd className="text-body font-medium text-fg sm:text-right">
                     {item.value}
-                  </span>
+                  </dd>
                 </div>
               ))}
-            </div>
-          </div>
+            </dl>
+          </Reveal>
         </div>
       </div>
     </section>

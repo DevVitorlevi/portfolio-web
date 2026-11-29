@@ -1,176 +1,162 @@
+import { Menu, X } from "lucide-react";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { useMobileMenu } from "@/hooks/useMobileMenu";
-import { Menu, X } from "lucide-react";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 const navLinks = [
-  { label: "SOBRE", href: "#about" },
-  { label: "SKILLS", href: "#skills" },
-  { label: "EXPERIÊNCIA", href: "#experience" },
-  { label: "PROJETOS", href: "#projects" },
-  { label: "CONTATO", href: "#contact" },
+  { label: "Sobre", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experiência", href: "#experience" },
+  { label: "Projetos", href: "#projects" },
+  { label: "Contato", href: "#contact" },
 ];
 
-const mobileNavLinks = [
-  { label: "About", href: "#about", number: "01" },
-  { label: "Skills", href: "#skills", number: "02" },
-  { label: "Experience", href: "#experience", number: "03" },
-  { label: "Projects", href: "#projects", number: "04" },
-  { label: "Contact", href: "#contact", number: "05" },
-];
+const sectionIds = navLinks.map((l) => l.href.slice(1));
 
 export function Header() {
   const progress = useScrollProgress();
   const { isOpen, close, toggle } = useMobileMenu();
+  const active = useActiveSection(sectionIds);
 
-  const handleNavClick = (href: string) => {
+  const scrolled = progress > 0.5;
+
+  const goTo = (href: string) => {
     close();
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const goTop = () => {
+    close();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50"
-        style={{
-          backgroundColor: "rgba(0,0,0,0.85)",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-        }}
+        className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
+          scrolled
+            ? "border-line bg-bg/80"
+            : "border-transparent bg-transparent"
+        }`}
+        style={{ height: "var(--header-h)" }}
       >
-        <div
-          className="absolute bottom-0 left-0 h-px transition-all duration-100"
-          style={{
-            width: `${progress}%`,
-            background: "linear-gradient(to right, #4b5563, #ffffff)",
-          }}
-          aria-hidden="true"
-        />
-
-        <div
-          className="mx-auto h-26 flex items-center justify-between xl:justify-center gap-6"
-          style={{ padding: "2rem" }}
-        >
+        <div className="wrap flex h-full items-center justify-between">
           <a
             href="#"
-            className="text-white text-xl tracking-widest"
-            style={{ fontFamily: "'JetBrains Mono', monospace" }}
-            aria-label="Ir para o início"
+            onClick={(e) => {
+              e.preventDefault();
+              goTop();
+            }}
+            className="font-mono text-xl text-fg transition-opacity duration-200 hover:opacity-70"
+            aria-label="Vitor Levi — voltar ao início"
           >
             {"<Vitor/>"}
           </a>
 
-          <nav
-            className="hidden lg:flex items-center gap-8"
-            aria-label="Navegação principal"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                className="tracking-widest transition-colors text-md duration-200 cursor-pointer"
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: "#9A9A9A",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#FFFFFF")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#9A9A9A")}
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav className="hidden lg:block" aria-label="Navegação principal">
+            <ul className="flex items-center gap-9">
+              {navLinks.map((link) => {
+                const isActive = active === link.href.slice(1);
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        goTo(link.href);
+                      }}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`link text-xl ${
+                        isActive ? "text-fg" : "text-muted"
+                      }`}
+                      style={
+                        isActive ? { backgroundSize: "100% 1px" } : undefined
+                      }
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
           <button
-            className="lg:hidden flex flex-col bg-[#0a0a0a8e] border-2 border-[#201e1e] rounded-md justify-center items-center w-10 h-10 gap-1.5 cursor-pointer"
+            type="button"
             onClick={toggle}
+            className="btn btn-ghost size-11 min-h-0! px-0! lg:hidden"
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
-            <Menu className="text-white" />
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-      </header>
 
-      {isOpen && (
         <div
-          className="fixed inset-0 bg-[#0a0a0a73] z-50 lg:hidden"
-          onClick={close}
+          className="absolute -bottom-px left-0 h-px w-full origin-left bg-fg/70"
+          style={{ transform: `scaleX(${progress / 100})` }}
           aria-hidden="true"
         />
-      )}
+      </header>
 
       <div
-        className="fixed top-0 right-0 h-full max-sm:w-[70%] md:w-80 z-60 lg:hidden flex flex-col border border-t-0 border-[#201e1e]"
+        className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
+          isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        onClick={close}
+        aria-hidden="true"
+      />
+
+      <div
+        id="mobile-menu"
+        className="fixed right-0 top-0 z-60 flex h-full w-[min(20rem,85%)] flex-col border-l border-line bg-surface transition-transform duration-300 lg:hidden"
         style={{
-          backgroundColor: "#080808",
           transform: isOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 300ms ease",
+          transitionTimingFunction: "var(--ease-out)",
         }}
-        aria-hidden={!isOpen}
+        inert={!isOpen}
       >
         <div
-          className="flex justify-end border-b border-[#201e1e]"
-          style={{ padding: "1rem" }}
+          className="flex items-center justify-end border-b border-line px-5"
+          style={{ height: "var(--header-h)" }}
         >
           <button
+            type="button"
             onClick={close}
-            className="w-10 h-10 flex items-center justify-center bg-[#0a0a0a8e] border-2 border-[#201e1e] rounded-md cursor-pointer"
-            style={{ color: "#9A9A9A" }}
+            className="btn btn-ghost size-11 min-h-0! px-0!"
             aria-label="Fechar menu"
           >
-            <X />
+            <X size={20} />
           </button>
         </div>
 
-        <nav
-          className="flex flex-col gap-2 flex-1"
-          style={{ padding: "1.5rem 1rem" }}
-          aria-label="Navegação mobile"
-        >
-          {mobileNavLinks.map((link, index) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick(link.href);
-              }}
-              className={`mobile-nav-item${isOpen ? " animate" : ""} cursor-pointer`}
-              style={{
-                animationDelay: isOpen ? `${index * 60 + 80}ms` : "0ms",
-              }}
-            >
-              <div
-                className="nav-item-inner flex items-center gap-4"
-                style={{ padding: "0.875rem 1rem" }}
-              >
-                <span
-                  style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    color: "#252525",
-                    fontSize: "11px",
-                  }}
-                >
-                  {link.number}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    color: "#9A9A9A",
-                    fontSize: "15px",
-                    letterSpacing: "0.05em",
-                  }}
-                >
-                  {link.label}
-                </span>
-              </div>
-            </a>
-          ))}
+        <nav className="flex-1 px-3 py-6" aria-label="Navegação mobile">
+          <ul className="flex flex-col">
+            {navLinks.map((link, index) => {
+              const isActive = active === link.href.slice(1);
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      goTo(link.href);
+                    }}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`mobile-nav-item${isOpen ? " animate" : ""} block rounded-lg px-4 py-3.5 text-heading transition-colors duration-200 hover:bg-raised ${
+                      isActive ? "text-fg" : "text-muted hover:text-fg"
+                    }`}
+                    style={{
+                      animationDelay: isOpen ? `${index * 50 + 80}ms` : "0ms",
+                    }}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
       </div>
     </>

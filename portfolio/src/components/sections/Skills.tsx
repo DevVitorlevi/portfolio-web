@@ -1,105 +1,78 @@
-import type { ReactNode } from "react";
-import { Code2, Settings2, Wrench, BookOpen } from "lucide-react";
-import GlareHover from "@/components/ui/GlareHover";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { skills } from "@/constants/skills";
 import type { SkillCategory } from "@/types";
 
-const categoryIcons: Record<string, ReactNode> = {
-  frontend: <Code2 size={18} />,
-  backend: <Settings2 size={18} />,
-  tools: <Wrench size={18} />,
-  methodologies: <BookOpen size={18} />,
-};
-
-const categoryLabels: Record<string, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  tools: "Ferramentas",
-  methodologies: "Práticas e arquitetura",
-};
-
-function CategoryCard({
+function CategoryRow({
   category,
-  blockIndex,
+  index,
 }: {
   category: SkillCategory;
-  blockIndex: number;
+  index: number;
 }) {
-  const label = categoryLabels[category.category] ?? category.label;
-  const icon = categoryIcons[category.category];
   const isMethodologies = category.category === "methodologies";
-
-  const base = blockIndex * 120 + 200;
+  const items = category.methodologies ?? [];
+  const count = isMethodologies ? items.length : category.techs.length;
+  const headingId = `skills-${category.category}`;
 
   return (
-    <Reveal delay={blockIndex * 120} className="h-full">
-      <GlareHover
-        width="100%"
-        height="100%"
-        background="var(--color-surface)"
-        borderRadius="1rem"
-        borderColor="var(--color-line)"
-        glareColor="#ffffff"
-        glareOpacity={0.05}
-        glareSize={350}
-        transitionDuration={700}
-        className="cursor-default! transition-[translate] duration-300 hover:-translate-y-0.5"
-      >
-        <div className="flex h-full w-full flex-col gap-5 p-6">
-          <div className="flex items-center gap-3 border-b border-line pb-4">
-            <div className="flex size-9 items-center justify-center rounded-lg border border-line bg-raised text-muted">
-              {icon}
-            </div>
-            <h3 className="text-body font-semibold text-fg">{label}</h3>
-          </div>
-
-          {!isMethodologies && (
-            <div className="flex flex-wrap gap-3">
-              {category.techs.map((tech, i) => (
-                <Reveal
-                  key={tech.name}
-                  delay={base + i * 45}
-                  distance={14}
-                  duration={650}
-                >
-                  <div className="flex size-20 cursor-default flex-col items-center justify-center gap-2 rounded-xl border border-line-strong bg-raised/70 p-2 transition-[transform,border-color] duration-200 hover:scale-110 hover:border-muted">
-                    <img
-                      src={tech.icon}
-                      alt=""
-                      width={36}
-                      height={36}
-                      loading="lazy"
-                      className="object-contain"
-                    />
-                    <span className="text-center text-[11px] font-medium leading-none text-soft">
-                      {tech.name}
-                    </span>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          )}
-
-          {isMethodologies && category.methodologies && (
-            <div className="flex flex-wrap gap-2">
-              {category.methodologies.map((method, i) => (
-                <Reveal
-                  key={method}
-                  delay={base + i * 60}
-                  distance={14}
-                  duration={650}
-                >
-                  <span className="inline-block cursor-default rounded-lg border border-line-strong bg-raised/70 px-3.5 py-1.5 text-small text-muted transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-muted hover:text-fg">
-                    {method}
-                  </span>
-                </Reveal>
-              ))}
-            </div>
-          )}
+    <Reveal delay={index * 100}>
+      <div className="group grid gap-8 border-t border-line py-10 lg:grid-cols-12 lg:gap-x-16">
+        <div className="flex items-baseline justify-between lg:col-span-4 lg:flex-col lg:justify-start lg:gap-3">
+          <h3
+            id={headingId}
+            className="font-mono text-micro uppercase tracking-widest text-muted transition-colors duration-300 group-hover:text-fg"
+          >
+            {category.label}
+          </h3>
+          <span
+            aria-hidden="true"
+            className="font-mono text-micro text-muted transition-colors duration-300 group-hover:text-accent"
+          >
+            {String(count).padStart(2, "0")}
+          </span>
         </div>
-      </GlareHover>
+
+        {isMethodologies ? (
+          <ul
+            aria-labelledby={headingId}
+            className="flex flex-wrap gap-x-6 gap-y-3 lg:col-span-8"
+          >
+            {items.map((method) => (
+              <li
+                key={method}
+                className="text-lead font-medium text-soft transition-colors duration-200 hover:text-fg not-last:after:ml-6 not-last:after:text-line-strong not-last:after:content-['/']"
+              >
+                {method}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul
+            aria-labelledby={headingId}
+            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:col-span-8 xl:grid-cols-4"
+          >
+            {category.techs.map((tech) => (
+              <li
+                key={tech.name}
+                className="group/tech flex cursor-default items-center gap-3"
+              >
+                <img
+                  src={tech.icon}
+                  alt=""
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  className="size-10 shrink-0 object-contain transition-[translate] duration-300 group-hover/tech:-translate-y-0.5"
+                />
+                <span className="text-small text-soft transition-colors duration-200 group-hover/tech:text-fg">
+                  {tech.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </Reveal>
   );
 }
@@ -109,17 +82,20 @@ export function Skills() {
     <section id="skills" className="section-pad bg-bg">
       <div className="wrap-section flex flex-col gap-16 lg:gap-20">
         <SectionHeading
+          index="02"
+          label="Skills"
+          align="start"
           light="Minha"
           strong="Stack"
           description="Ferramentas e tecnologias que uso no dia a dia para construir aplicações completas e escaláveis."
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="border-b border-line">
           {skills.map((category, index) => (
-            <CategoryCard
+            <CategoryRow
               key={category.category}
               category={category}
-              blockIndex={index}
+              index={index}
             />
           ))}
         </div>

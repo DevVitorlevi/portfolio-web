@@ -1,7 +1,5 @@
 import { useState, useEffect, type CSSProperties } from "react";
 import Ferrofluid from "@/components/ui/Ferrofluid";
-import Lanyard from "@/components/ui/Lanyard";
-import Me from "@/assets/card-front.png";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
 // Roxos do Ferrofluid: exclusivos do Hero (ver DESIGN.md). O WebGL exige hex.
@@ -61,36 +59,21 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="pointer-events-auto absolute z-40 hidden lg:right-[-2%] lg:top-[-11%] lg:block lg:h-[80%] lg:w-[50%]">
-        <Lanyard
-          frontImage={Me}
-          imageFit="cover"
-          position={[0, -1, 30]}
-          gravity={[0, -40, 0]}
-          fov={9}
-          transparent={true}
-          lanyardWidth={2}
-        />
-      </div>
-
       <div className="wrap pointer-events-none relative z-30 py-16">
-        <div className="pointer-events-auto max-lg:portrait:text-center">
+        <div className="pointer-events-auto">
           <h1 id="hero-title" className="enter text-display" style={stagger(0)}>
             <span className="font-extralight text-dim">Vitor</span>{" "}
             <span className="font-extrabold text-fg">Levi</span>
           </h1>
 
-          <p
-            className="enter mt-8 max-w-xl text-lead text-soft max-lg:portrait:mx-auto"
-            style={stagger(1)}
-          >
+          <p className="enter mt-8 max-w-xl text-lead text-soft" style={stagger(1)}>
             Dois anos criando aplicações escaláveis, de organizações
             internacionais a sistemas governamentais, com foco em entregar
             resultado que dá para medir.
           </p>
 
           <div
-            className="enter mt-10 flex flex-wrap items-center gap-3 max-lg:portrait:justify-center"
+            className="enter mt-10 flex flex-wrap items-center gap-3"
             style={stagger(2)}
           >
             <a href="#projects" className="btn btn-primary">

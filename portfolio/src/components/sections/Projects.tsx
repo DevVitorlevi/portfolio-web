@@ -9,13 +9,19 @@ const iconName = (url: string) => new URL(url).searchParams.get("i") ?? "";
 
 function ProjectMedia({ project }: { project: Project }) {
   return project.image ? (
-    <img
-      src={project.image}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      className="block h-auto w-full"
-    />
+    <>
+      <img
+        src={project.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="block h-auto w-full transition-transform duration-500 ease-(--ease-out) group-hover:scale-[1.02] group-focus-visible:scale-[1.02]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px bg-linear-to-t from-bg/80 via-bg/25 to-transparent transition-opacity duration-500 ease-(--ease-out) group-hover:opacity-0 group-focus-visible:opacity-0"
+      />
+    </>
   ) : (
     <span className="flex aspect-2/1 items-center justify-center font-mono text-micro uppercase tracking-widest text-muted">
       {project.title}
@@ -25,7 +31,7 @@ function ProjectMedia({ project }: { project: Project }) {
 
 function ProjectRow({ project }: { project: Project }) {
   const frame =
-    "block self-start overflow-hidden rounded-(--radius-card) border border-line bg-surface lg:col-span-7";
+    "group relative isolate block self-start transform-gpu overflow-hidden rounded-(--radius-card) border border-line bg-surface lg:col-span-7";
 
   return (
     <article className="grid gap-6 border-t border-line py-10 lg:grid-cols-12 lg:items-start lg:gap-x-12">

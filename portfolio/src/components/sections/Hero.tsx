@@ -1,23 +1,16 @@
 import { useState, useEffect, type CSSProperties } from "react";
 import { ArrowDown } from "lucide-react";
-import Ferrofluid from "@/components/ui/Ferrofluid";
+import MoltenMetal from "@/components/ui/MoltenMetal";
 import { Marquee } from "@/components/ui/Marquee";
 import { HERO_STATS } from "@/constants/hero";
 import { skills } from "@/constants/skills";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
-// Roxos do Ferrofluid: exclusivos do Hero (ver DESIGN.md). O WebGL exige hex.
-const FERROFLUID_COLORS = [
-  "#440399",
-  "#5f07a7",
-  "#3e0580",
-  "#7009b4",
-  "#6b07bd",
-];
+const MOLTEN_COLORS = ["#2a292b", "#545354", "#9a999b"];
+const MOLTEN_CORE = "#f2f2f2";
 
 const stagger = (i: number): CSSProperties => ({ "--i": i }) as CSSProperties;
 
-// Principais techs (mesmos ícones da seção Skills). A ordem da lista é a ordem na faixa.
 const HERO_TECH_KEYS = [
   "typescript",
   "react",
@@ -61,18 +54,15 @@ export function Hero() {
       className="relative flex min-h-svh flex-col overflow-hidden bg-bg pt-(--header-h)"
     >
       <div className="hero-fade absolute inset-0 z-0" aria-hidden="true">
-        <Ferrofluid
-          colors={FERROFLUID_COLORS}
-          speed={0.3}
-          scale={1.6}
-          turbulence={1}
-          fluidity={0.1}
-          rimWidth={0.2}
-          sharpness={3}
-          shimmer={1.5}
-          glow={2}
-          flowDirection="down"
-          opacity={0.5}
+        <MoltenMetal
+          colors={MOLTEN_COLORS}
+          coreColor={MOLTEN_CORE}
+          speed={0.5}
+          glow={1.2}
+          brightness={1.1}
+          opacity={0.6}
+          dpr={1.5}
+          mouseInteraction={false}
           paused={!isVisible || reducedMotion}
         />
       </div>
@@ -84,13 +74,6 @@ export function Hero() {
 
       <div className="wrap relative z-30 flex flex-1 items-center justify-center py-12">
         <div className="flex w-full flex-col items-center text-center">
-          <p
-            className="enter font-mono text-small uppercase tracking-widest text-soft"
-            style={stagger(0)}
-          >
-            Desenvolvedor Full Stack · Include Jr.
-          </p>
-
           <h1 id="hero-title" className="mt-5 text-display">
             <span className="line-mask">
               <span
@@ -114,9 +97,8 @@ export function Hero() {
             className="enter mx-auto mt-8 max-w-2xl text-heading font-light text-soft"
             style={stagger(3)}
           >
-            Construo APIs REST e aplicações web do levantamento de requisitos
-            ao deploy, com Clean Architecture e testes automatizados, para
-            entregar{" "}
+            Construo APIs REST e aplicações web do levantamento de requisitos ao
+            deploy, com Clean Architecture e testes automatizados, para entregar{" "}
             <span className="font-normal text-fg">
               resultado que dá para medir
             </span>

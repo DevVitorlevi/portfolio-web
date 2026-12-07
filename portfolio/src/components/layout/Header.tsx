@@ -57,14 +57,14 @@ export function Header() {
               e.preventDefault();
               goTop();
             }}
-            className="font-mono text-lg text-fg transition-opacity duration-200 hover:opacity-70"
+            className="font-mono text-xl text-fg transition-opacity duration-200 hover:opacity-70"
             aria-label="Vitor Levi — voltar ao início"
           >
             {"<Vitor/>"}
           </a>
 
           <nav className="hidden lg:block" aria-label="Navegação principal">
-            <ul className="flex items-center gap-9">
+            <ul className="flex items-center gap-10">
               {navLinks.map((link, index) => {
                 const isActive = active === link.href.slice(1);
                 return (

@@ -97,12 +97,11 @@ export function Hero() {
             className="enter mx-auto mt-8 max-w-2xl text-heading font-light text-soft"
             style={stagger(3)}
           >
-            Construo APIs REST e aplicações web do levantamento de requisitos ao
-            deploy, com Clean Architecture e testes automatizados, para entregar{" "}
-            <span className="font-normal text-fg">
-              resultado que dá para medir
-            </span>
-            .
+            Desenvolvo e mantenho sistemas web que{" "}
+            <span className="font-bold text-fg">
+              negócios reais usam todos os dias.
+            </span>{" "}
+            Do levantamento de requisitos ao deploy.
           </p>
 
           <div
@@ -118,7 +117,7 @@ export function Hero() {
           </div>
 
           <dl
-            className="enter mt-12 grid w-full max-w-4xl grid-cols-2 border-y border-line sm:grid-cols-4 [&>div]:border-line [&>div:nth-child(even)]:border-l [&>div:nth-child(n+3)]:border-t sm:[&>div]:border-l sm:[&>div:first-child]:border-l-0 sm:[&>div:nth-child(n+3)]:border-t-0"
+            className="enter mt-12 grid w-full max-w-4xl grid-cols-2 border-y border-line sm:grid-cols-2 [&>div]:border-line [&>div:nth-child(even)]:border-l [&>div:nth-child(n+3)]:border-t sm:[&>div]:border-l sm:[&>div:first-child]:border-l-0 sm:[&>div:nth-child(n+3)]:border-t-0"
             style={stagger(5)}
           >
             {HERO_STATS.map((stat) => (

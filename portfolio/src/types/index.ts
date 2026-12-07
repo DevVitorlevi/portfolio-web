@@ -41,3 +41,8 @@ export interface ContactItem {
   icon: string;
   external: boolean;
 }
+
+export interface HeroStat {
+  value: string;
+  label: string;
+}

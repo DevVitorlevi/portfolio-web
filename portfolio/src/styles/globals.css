@@ -305,17 +305,6 @@
   animation: fadeInUp 0.4s ease forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 .mark {
   color: var(--color-fg);
   background-color: transparent;
@@ -332,4 +321,119 @@
 }
 .mark[data-on="true"] {
   background-size: 100% 100%;
+}
+
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.05em 0.12em;
+  margin: 0 -0.05em -0.12em;
+}
+
+.line-rise {
+  display: inline-block;
+  animation: line-rise 1100ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 150ms);
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero-fade {
+  animation: hero-fade 1600ms var(--ease-out) 200ms both;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 45s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.nudge {
+  animation: nudge 2.8s var(--ease-in-out) 2.4s infinite;
+}
+
+.nudge:hover,
+.nudge:focus-visible {
+  animation-play-state: paused;
+}
+
+@keyframes nudge {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+  12% {
+    transform: translateY(7px);
+  }
+  24% {
+    transform: translateY(0);
+  }
+  36% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .line-rise,
+  .hero-fade,
+  .marquee-track,
+  .nudge {
+    animation: none;
+  }
 }
